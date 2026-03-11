@@ -5,11 +5,42 @@ import App from './App.jsx'
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { createBrowserRouter, RouterProvider } from "react-router";
+import Root from './components/Root/Root.jsx';
+import Home from './components/Home/Home.jsx';
+import Mobiles from './components/Mobiles/Mobiles.jsx';
+import Laptops from './components/Laptops/Laptops.jsx';
+import Users from './components/Users/Users.jsx';
 
 const router=createBrowserRouter([
   {path: '/',
-    element: <div>Hello from napa</div>
+    Component:Root,
+    children:[
+      {
+        index: true,Component:Home
+      },
+      {
+        path:'mobiles',Component:Mobiles
+      },
+      {
+        path:'laptops', Component:Laptops
+      },
+      {
+        path:'users',
+        
+        loader:()=>fetch('https://jsonplaceholder.typicode.com/users'),
+        Component: Users
+      }
+
+    ]
   },
+  {
+    path:'/about',
+    element: <div>this is about napa</div>
+  },
+  {
+    path:'/blogs',
+    element: <div>Napa's blogs</div>
+  }
   ]
 )
 
